@@ -101,7 +101,7 @@ export function Contact() {
                 <p className="mt-6 max-w-md text-lg text-muted">{contacts.subtitle}</p>
               </Reveal>
               <Reveal order={3} className="mt-9 flex flex-wrap gap-3">
-                <Button href={bookCallHref} icon={<Calendar aria-hidden className="size-4" />}>
+                <Button href={bookCallHref} external icon={<Calendar aria-hidden className="size-4" />}>
                   Book a free 15-min call
                 </Button>
                 <CopyEmail />

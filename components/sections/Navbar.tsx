@@ -77,6 +77,8 @@ export function Navbar() {
           <ThemeToggle />
           <a
             href={bookCallHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden h-9 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-ink transition-[filter,transform] hover:brightness-105 active:scale-[0.98] sm:inline-flex"
           >
             Book a call
@@ -115,6 +117,8 @@ export function Navbar() {
             </ul>
             <a
               href={bookCallHref}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="mt-2 flex h-12 items-center justify-center rounded-full bg-accent font-medium text-accent-ink"
             >

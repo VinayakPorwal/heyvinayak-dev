@@ -4,8 +4,8 @@
 
 export const site = {
   url: "https://heyvinayak.dev",
-  // TODO: replace with a Calendly / Cal.com link. Until then "Book a call" opens an email.
-  bookCallLink: "",
+  // Leave empty to fall back to a pre-filled email.
+  bookCallLink: "https://calendly.com/heyvinayak/15min",
 };
 
 export const sections = { work: true, experience: true, projects: false, testimonials: false };
@@ -31,7 +31,7 @@ export const profile = {
 export const contacts = {
   title: "Have a project in mind?",
   subtitle: "Tell me about your idea. I usually reply within 24 hours.",
-  email: "work4vinayak@gmail.com",
+  email: "work@heyvinayak.dev",
   github: "https://github.com/vinayakporwal",
   linkedin: "https://www.linkedin.com/in/vinayakporwal/",
   instagram: "https://www.instagram.com/really.vinayak/",

@@ -2,7 +2,8 @@ import { budgets } from "@/data";
 
 // Placeholder contact endpoint.
 // - With FORMSPREE_ID set, messages are forwarded to Formspree (https://formspree.io).
-// - Without it, messages are validated and logged to the server console only.
+// - Without it, messages are logged in dev and rejected in production, so the form
+//   shows the email fallback instead of silently dropping a lead.
 
 type Payload = { name?: string; email?: string; budget?: string; message?: string; company?: string };
 
@@ -38,6 +39,9 @@ export async function POST(request: Request) {
       body: JSON.stringify({ name, email, budget, message, _replyto: email }),
     });
     if (!res.ok) return Response.json({ error: "The message couldn't be sent." }, { status: 502 });
+  } else if (process.env.NODE_ENV === "production") {
+    console.error("[contact] FORMSPREE_ID is not set; enquiry not delivered", { name, email, budget, message });
+    return Response.json({ error: "The form is offline right now." }, { status: 503 });
   } else {
     console.info("[contact] New enquiry", { name, email, budget, message });
   }
